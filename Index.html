@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إلى ملك قلبي ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.6.0/confetti.browser.min.js"></script>
+
+<style>
+:root {
+    --pink: #ff4d6d;
+    --hot-pink: #ff758f;
+    --bg-color: #0b0105;
+}
+* { margin:0; padding:0; box-sizing:border-box; user-select:none; }
+body {
+    background: radial-gradient(circle at center, #1a0b12 0%, #000000 100%);
+    color: #fff; font-family: 'Cairo', sans-serif; overflow:hidden; height:100vh;
+}
+#login-screen { position: fixed; top:0; left:0; width:100%; height:100%; background: var(--bg-color); z-index:2000; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:20px; }
+.login-card { background: rgba(255,255,255,0.05); backdrop-filter: blur(15px); padding:40px 20px; border-radius:30px; border:1px solid rgba(255,255,255,0.1); width:100%; max-width:350px; }
+.heart-icon { font-size:4rem; margin-bottom:20px; animation: heartbeat 1.2s infinite; }
+@keyframes heartbeat {0%,100%{transform:scale(1);}50%{transform:scale(1.15);}}
+.login-input { width:100%; padding:15px; border-radius:15px; border:2px solid var(--pink); background: rgba(255,255,255,0.1); color:white; text-align:center; margin-bottom:20px; font-size:1.1rem; outline:none; }
+.login-btn { background: linear-gradient(45deg,var(--pink),var(--hot-pink)); color:white; border:none; padding:12px 50px; border-radius:50px; cursor:pointer; font-weight:bold; }
+#main-content { display:none; position:relative; z-index:10; width:100%; height:100vh; }
+#slider-view { height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; }
+.card { width:85%; max-width:380px; height:60vh; background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); border-radius:30px; border:1px solid rgba(255,255,255,0.2); padding:15px; display:none; flex-direction:column; align-items:center; box-shadow:0 25px 50px rgba(0,0,0,0.5); }
+.card.active { display:flex; }
+.card-img { width:100%; height:65%; border-radius:20px; object-fit:cover; border:3px solid var(--pink); margin-bottom:15px; }
+.card-text { text-align:center; font-size:1rem; color:#fff; }
+.btn-next { margin-top:25px; background: var(--pink); border:none; padding:12px 60px; border-radius:50px; color:white; cursor:pointer; }
+#boxes-phase { display:none; width:100%; height:100vh; padding:40px 20px; text-align:center; overflow-y:auto; }
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; margin-top:30px; }
+.box { background: var(--hot-pink); height:80px; border-radius:15px; display:flex; justify-content:center; align-items:center; font-size:1.5rem; cursor:pointer; transition: transform 0.2s; }
+.box:hover { transform: scale(1.1); }
+#modal { position:fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.95); z-index:3000; display:none; justify-content:center; align-items:center; padding:20px; }
+.modal-card { background:#fff; width:100%; max-width:380px; border-radius:35px; padding:20px; text-align:center; }
+.modal-img { width:100%; height:250px; object-fit:cover; border-radius:20px; margin-bottom:15px; }
+.close-btn { background: var(--pink); color:#fff; border:none; padding:10px 40px; border-radius:50px; cursor:pointer; }
+</style>
+</head>
+<body>
+
+<div id="login-screen">
+    <div class="login-card">
+        <div class="heart-icon">💖</div>
+        <h2 style="margin-bottom:10px;">ملك دنيتي</h2>
+        <p style="margin-bottom:20px;">اكتبي الباسورد يروحي ❤️</p>
+        <input type="password" id="password" class="login-input" placeholder="Malak 2008/12/29">
+        <button class="login-btn" onclick="checkPassword()">فتح المفاجأة ❤️</button>
+    </div>
+</div>
+
+<div id="main-content">
+    <div id="slider-view">
+        <div id="c1" class="card active">
+            <img class="card-img" src="https://i.ibb.co/LzdSjYxN/IMG-20250221-WA0007.jpg" alt="[صورة ملك]">
+            <div class="card-text">اول صورة خبيتها في قلبي ❤️</div>
+        </div>
+        <div id="c2" class="card">
+            <img class="card-img" src="https://i.ibb.co/0XgVq5Xv/IMG-20250611-WA0012.jpg" alt="[صورة ملك]">
+            <div class="card-text">جمالك الطبيعي اللي ملوش زي ❤️</div>
+        </div>
+        <div id="c3" class="card">
+            <img class="card-img" src="https://i.ibb.co/fVGhXzKx/IMG-20250914-WA0182.jpg" alt="[صورة ملك]">
+            <div class="card-text">انتي القمر اللي منور حياتي ❤️</div>
+        </div>
+        <div id="c4" class="card">
+            <img class="card-img" src="https://i.ibb.co/LzdSjYxN/IMG-20250408-WA0010.jpg" alt="[صورة ملك]">
+            <div class="card-text">صورة رابعة ❤️</div>
+        </div>
+        <div id="c5" class="card">
+            <img class="card-img" src="https://i.ibb.co/LzdSjYxN/IMG-20251210-WA0016.jpg" alt="[صورة ملك]">
+            <div class="card-text">صورة خامسة ❤️</div>
+        </div>
+        <button class="btn-next" onclick="nextCard()">التالي يا عمري ❤️</button>
+    </div>
+
+    <div id="boxes-phase">
+        <h1 style="color: var(--hot-pink);">صناديق ملك ❤️</h1>
+        <div class="grid" id="boxes-grid"></div>
+    </div>
+</div>
+
+<div id="modal">
+    <div class="modal-card">
+        <img id="modal-img" class="modal-img" src="">
+        <p id="modal-msg" style="font-weight:bold; margin-bottom:15px;"></p>
+        <button class="close-btn" onclick="closeModal()">بحبك ❤️</button>
+    </div>
+</div>
+
+<script>
+const giftImages = [
+    "https://i.ibb.co/LzdSjYxN/IMG-20250221-WA0007.jpg",
+    "https://i.ibb.co/0XgVq5Xv/IMG-20250611-WA0012.jpg",
+    "https://i.ibb.co/fVGhXzKx/IMG-20250914-WA0182.jpg",
+    "https://i.ibb.co/LzdSjYxN/IMG-20250408-WA0010.jpg",
+    "https://i.ibb.co/LzdSjYxN/IMG-20251210-WA0016.jpg"
+];
+const giftMessages = ["بحبك ❤️","يا روحي ❤️","يا دنيتي ❤️","يا قمري ❤️","يا ملوكتي ❤️"];
+
+let step = 1;
+
+function checkPassword() {
+    if(document.getElementById('password').value === "Malak 2008/12/29"){
+        document.getElementById('password').value='';
+        gsap.to('#login-screen',{y:'-100%',duration:1,onComplete:()=>{
+            document.getElementById('login-screen').style.display='none';
+            document.getElementById('main-content').style.display='block';
+            confetti();
+        }});
+    }
+}
+
+function nextCard(){
+    if(step<5){
+        document.getElementById('c'+step).classList.remove('active');
+        step++;
+        document.getElementById('c'+step).classList.add('active');
+    }else{
+        document.getElementById('slider-view').style.display='none';
+        document.getElementById('boxes-phase').style.display='block';
+        createBoxes();
+    }
+}
+
+function createBoxes(){
+    const grid = document.getElementById('boxes-grid');
+    for(let i=0;i<9;i++){
+        const b = document.createElement('div');
+        b.className='box';
+        b.innerHTML='🎁';
+        b.onclick=()=>{
+            const randIndex=Math.floor(Math.random()*giftImages.length);
+            document.getElementById('modal-img').src=giftImages[randIndex];
+            document.getElementById('modal-msg').innerText=giftMessages[randIndex];
+            document.getElementById('modal').style.display='flex';
+            gsap.from('#modal',{scale:0,duration:0.5,ease:"back.out(1.7)"});
+        };
+        grid.appendChild(b);
+    }
+}
+
+function closeModal(){ document.getElementById('modal').style.display='none'; }
+</script>
+
+</body>
+</html>
